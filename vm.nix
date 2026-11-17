@@ -21,11 +21,19 @@ in
       # Add additional package names here
       "claude-code"
     ];
+  # Holds the writable store overlay and /tmp; microvm.nix defaults to 50%.
+  fileSystems."/" = {
+    device = "rootfs";
+    fsType = "tmpfs";
+    options = [ "size=75%,mode=0755" ];
+    neededForBoot = true;
+  };
+
   # --- microvm.nix ------------------------------------------------------
   microvm = {
     hypervisor = "qemu";
     vcpu = 4;
-    mem = 8192;
+    mem = 16384;
 
     # Keep image paths absolute: the launcher runs from XDG_RUNTIME_DIR.
     volumes = [
