@@ -161,7 +161,10 @@ in
       "wheel"
       "docker"
     ];
-    openssh.authorizedKeys.keys = [ (builtins.readFile ./id_ed25519.pub) ];
+    openssh.authorizedKeys.keys = [
+      (builtins.readFile ./id_ed25519_nixos.pub)
+      (builtins.readFile ./id_ed25519_blackbox.pub)
+   ];
   };
 
   # Wire the persistent volumes into the ephemeral home directory and give
