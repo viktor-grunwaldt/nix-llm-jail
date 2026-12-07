@@ -20,6 +20,7 @@ in
     builtins.elem (lib.getName pkg) [
       # Add additional package names here
       "claude-code"
+      "antigravity-cli"
     ];
   # Holds the writable store overlay and /tmp; microvm.nix defaults to 50%.
   fileSystems."/" = {
@@ -106,6 +107,7 @@ in
     pkgs.ripgrep
     pkgs.pi-coding-agent
     pkgs.claude-code
+    pkgs.antigravity-cli
   ];
 
   # Commits made in the VM are recognisably the agent's when the host fetches them.
