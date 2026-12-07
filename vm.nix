@@ -132,6 +132,7 @@ in
   # .credentials.json, in one directory on the persistent volume; see below.
   environment.variables.CLAUDE_CONFIG_DIR = "/home/${user}/.claude";
   # Disable crap consentually
+  environment.variables.DO_NOT_TRACK = "1";
   environment.variables.DISABLE_TELEMETRY = "1";
   environment.variables.DISABLE_ERROR_REPORTING = "1";
   environment.variables.CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY = "1";
@@ -199,6 +200,7 @@ in
         /var/lib/agent-state \
         /var/lib/agent-state/.claude \
         /var/lib/agent-state/.gemini \
+        /var/lib/agent-state/.gemini/antigravity-cli \
         /var/lib/agent-state/pi
       install -d -m 0755 -o ${user} -g users /home/${user}/work
       ensure_link /var/lib/agent-state/.claude /home/${user}/.claude
@@ -206,6 +208,12 @@ in
       ensure_link /mnt/host/AGENTS.md /var/lib/agent-state/.claude/CLAUDE.md
       ensure_link /mnt/host/AGENTS.md /var/lib/agent-state/.gemini/AGENTS.md
       ensure_link /mnt/host/AGENTS.md /var/lib/agent-state/pi/AGENTS.md
+
+      agy_settings=/var/lib/agent-state/.gemini/antigravity-cli/settings.json
+      if [ ! -e "$agy_settings" ] && [ ! -L "$agy_settings" ]; then
+        install -m 0600 -o ${user} -g users /dev/null "$agy_settings"
+        printf '{\n  "showFeedbackSurvey": false\n}\n' > "$agy_settings"
+      fi
     '';
   };
 
