@@ -39,7 +39,7 @@ in
     # Keep image paths absolute: the launcher runs from XDG_RUNTIME_DIR.
     volumes = [
       {
-        # Agent state: Claude Code and pi logins/sessions, SSH host keys.
+        # Agent state: Claude Code, pi, and Antigravity CLI logins/sessions, SSH host keys.
         # Holds credentials; never use it for project files. Kept outside the
         # shared directory so the guest cannot read it through /mnt/host.
         image = "/home/vi/images/llm-jail/agent-state.img";
@@ -198,10 +198,13 @@ in
       install -d -m 0700 -o ${user} -g users \
         /var/lib/agent-state \
         /var/lib/agent-state/.claude \
+        /var/lib/agent-state/.gemini \
         /var/lib/agent-state/pi
       install -d -m 0755 -o ${user} -g users /home/${user}/work
       ensure_link /var/lib/agent-state/.claude /home/${user}/.claude
+      ensure_link /var/lib/agent-state/.gemini /home/${user}/.gemini
       ensure_link /mnt/host/AGENTS.md /var/lib/agent-state/.claude/CLAUDE.md
+      ensure_link /mnt/host/AGENTS.md /var/lib/agent-state/.gemini/AGENTS.md
       ensure_link /mnt/host/AGENTS.md /var/lib/agent-state/pi/AGENTS.md
     '';
   };
