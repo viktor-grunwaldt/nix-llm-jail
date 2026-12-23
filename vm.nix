@@ -126,6 +126,9 @@ in
     set -g allow-passthrough on
     # Forward terminal focus in/out events to applications (e.g. editor autoread).
     set -g focus-events on
+    # Advertise OSC 52 clipboard support when SSH inherits TERM=tmux-256color or alacritty.
+    set -as terminal-features ",alacritty*:clipboard"
+    set -as terminal-features ",tmux*:clipboard"
   '';
 
   # Keep all Claude Code state, including .claude.json (login, onboarding) and
