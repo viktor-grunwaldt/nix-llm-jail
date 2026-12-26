@@ -124,5 +124,11 @@
           program = "${self.packages.${system}.stop-ai-agent}/bin/stop-ai-agent";
         };
       };
+      devShells.${system}.default = pkgs.mkShellNoCC {
+        packages = [
+          self.packages.${system}.run-ai-agent
+          self.packages.${system}.stop-ai-agent
+        ];
+      };
     };
 }
